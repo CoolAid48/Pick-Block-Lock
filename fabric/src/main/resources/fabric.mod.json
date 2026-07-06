@@ -13,7 +13,7 @@
     "sources": "https://github.com/CoolAid48/Pick-Block-Lock"
   },
   "license": "MIT",
-  "icon": "assets/pick-block-lock/icon.png",
+  "icon": "assets/pickblocklock/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [

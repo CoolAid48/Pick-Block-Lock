@@ -1,0 +1,9 @@
+{
+  "key.category.minecraft.pickblocklock": "Pick Block Lock",
+  "key.pickblocklock.open_priority_screen": "Open Pick Block Lock Slots",
+  "screen.pickblocklock.priority_slots.title": "Pick Block Lock Slots",
+  "screen.pickblocklock.priority_slots.subtitle": "Click hotbar slots to prioritize them for pick block",
+  "screen.pickblocklock.priority_slots.slot": "Hotbar Slot %s",
+  "screen.pickblocklock.priority_slots.locked": "Slot Locked",
+  "screen.pickblocklock.priority_slots.unlocked": "Slot Unlocked"
+}

@@ -12,7 +12,7 @@ description = '''
 Assign hotbar slots for the pick block function to prioritize
 '''
 
-logoFile = "assets/pick-block-lock/icon.png"
+logoFile = "assets/pickblocklock/icon.png"
 
 [[mixins]]
 config = "pickblocklock.mixins.json"
