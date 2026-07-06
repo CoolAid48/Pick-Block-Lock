@@ -2,7 +2,7 @@ package me.coolaid.pickBlockLock.client;
 
 import me.coolaid.pickBlockLock.PickBlockLock;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -53,22 +53,22 @@ public final class PickBlockPriorityScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         int panelX = this.width / 2 - (HOTBAR_WIDTH + PANEL_PADDING * 2) / 2;
         int panelY = panelY();
         int hotbarX = this.width / 2 - HOTBAR_WIDTH / 2;
         int hotbarY = panelY + 38;
 
         graphics.fill(panelX, panelY, panelX + HOTBAR_WIDTH + PANEL_PADDING * 2, panelY + PANEL_HEIGHT, 0xCC101010);
-        graphics.outline(panelX, panelY, HOTBAR_WIDTH + PANEL_PADDING * 2, PANEL_HEIGHT, 0xAAFFFFFF);
-        graphics.centeredText(this.font, this.title.copy().withStyle(ChatFormatting.BOLD), this.width / 2, panelY + 10, 0xFFFFFFFF);
-        graphics.centeredText(this.font, Component.translatable("screen.pickblocklock.priority_slots.subtitle"), this.width / 2, panelY + 22, 0xFFB0B0B0);
+        graphics.renderOutline(panelX, panelY, HOTBAR_WIDTH + PANEL_PADDING * 2, PANEL_HEIGHT, 0xAAFFFFFF);
+        graphics.drawCenteredString(this.font, this.title.copy().withStyle(ChatFormatting.BOLD), this.width / 2, panelY + 10, 0xFFFFFFFF);
+        graphics.drawCenteredString(this.font, Component.translatable("screen.pickblocklock.priority_slots.subtitle"), this.width / 2, panelY + 22, 0xFFB0B0B0);
 
         for (int slot = 0; slot < HOTBAR_SLOTS; slot++) {
             renderSlot(graphics, slot, hotbarX + slot * (SLOT_SIZE + SLOT_GAP), hotbarY, mouseX, mouseY);
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
@@ -94,21 +94,21 @@ public final class PickBlockPriorityScreen extends Screen {
         return true;
     }
 
-    private void renderSlot(GuiGraphicsExtractor graphics, int slot, int x, int y, int mouseX, int mouseY) {
+    private void renderSlot(GuiGraphics graphics, int slot, int x, int y, int mouseX, int mouseY) {
         boolean priority = PickBlockLock.isPrioritySlot(slot);
         boolean hovered = contains(mouseX, mouseY, x, y, SLOT_SIZE, SLOT_SIZE);
         int fillColor = priority ? 0x8840B960 : hovered ? 0x663A3A3A : 0x44101010;
         int borderColor = priority ? 0xFF64E87A : hovered ? 0xFFFFFFFF : 0xFF777777;
 
         graphics.fill(x, y, x + SLOT_SIZE, y + SLOT_SIZE, fillColor);
-        graphics.outline(x, y, SLOT_SIZE, SLOT_SIZE, borderColor);
+        graphics.renderOutline(x, y, SLOT_SIZE, SLOT_SIZE, borderColor);
 
         ItemStack stack = itemInSlot(slot);
         if (!stack.isEmpty()) {
-            graphics.item(stack, x + ITEM_OFFSET, y + ITEM_OFFSET);
-            graphics.itemDecorations(this.font, stack, x + ITEM_OFFSET, y + ITEM_OFFSET);
+            graphics.renderItem(stack, x + ITEM_OFFSET, y + ITEM_OFFSET);
+            graphics.renderItemDecorations(this.font, stack, x + ITEM_OFFSET, y + ITEM_OFFSET);
         } else {
-            graphics.centeredText(this.font, Integer.toString(slot + 1), x + SLOT_SIZE / 2, y + 8, 0xFF888888);
+            graphics.drawCenteredString(this.font, Integer.toString(slot + 1), x + SLOT_SIZE / 2, y + 8, 0xFF888888);
         }
 
         if (priority) {
@@ -136,7 +136,7 @@ public final class PickBlockPriorityScreen extends Screen {
         return this.minecraft.player.getInventory().getItem(slot);
     }
 
-    private static void renderLockIcon(GuiGraphicsExtractor graphics, int x, int y) {
+    private static void renderLockIcon(GuiGraphics graphics, int x, int y) {
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED,
                 LOCK_TEXTURE,

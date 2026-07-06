@@ -17,7 +17,7 @@ public final class PickBlockLockFabric implements ModInitializer {
         // Run our common setup.
         PickBlockLock.init();
 
-        PayloadTypeRegistry.serverboundPlay().register(
+        PayloadTypeRegistry.playC2S().register(
                 PickBlockLockNetwork.PrioritySlotsPayload.TYPE,
                 PickBlockLockNetwork.PrioritySlotsPayload.CODEC
         );

@@ -6,7 +6,7 @@ import me.coolaid.pickBlockLock.client.PickBlockPriorityScreen;
 import me.coolaid.pickBlockLock.network.PickBlockLockNetwork;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
@@ -26,7 +26,7 @@ public final class PickBlockLockFabricClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        KeyMappingHelper.registerKeyMapping(OPEN_PRIORITY_SCREEN_KEY);
+        KeyBindingHelper.registerKeyBinding(OPEN_PRIORITY_SCREEN_KEY);
         PickBlockLock.setServerSyncer(PickBlockLockFabricClient::syncPrioritySlotsToServer);
 
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> PickBlockLock.syncPrioritySlotsToServer());
