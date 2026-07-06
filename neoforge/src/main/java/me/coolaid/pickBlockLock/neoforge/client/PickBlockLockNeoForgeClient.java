@@ -57,7 +57,7 @@ public final class PickBlockLockNeoForgeClient {
     private static void onClientTick(ClientTickEvent.Post event) {
         while (OPEN_PRIORITY_SCREEN_KEY.consumeClick()) {
             Minecraft minecraft = Minecraft.getInstance();
-            if (minecraft.player != null && minecraft.gui.screen() == null) {
+            if (minecraft.player != null && !hasScreenOpen(minecraft)) {
                 minecraft.setScreenAndShow(new PickBlockPriorityScreen(null));
             }
         }
@@ -66,6 +66,19 @@ public final class PickBlockLockNeoForgeClient {
     private static void syncPrioritySlotsToServer(int[] slots) {
         if (serverSupportsPrioritySync) {
             ClientPacketDistributor.sendToServer(new PickBlockLockNetwork.PrioritySlotsPayload(slots));
+        }
+    }
+
+    private static boolean hasScreenOpen(Minecraft minecraft) {
+        try {
+            return Minecraft.class.getField("screen").get(minecraft) != null;
+        } catch (ReflectiveOperationException ignored) {
+        }
+
+        try {
+            return minecraft.gui.getClass().getMethod("screen").invoke(minecraft.gui) != null;
+        } catch (ReflectiveOperationException ignored) {
+            return false;
         }
     }
 }

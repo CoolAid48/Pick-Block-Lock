@@ -33,7 +33,7 @@ public final class PickBlockLockFabricClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_PRIORITY_SCREEN_KEY.consumeClick()) {
-                if (client.player != null && client.gui.screen() == null) {
+                if (client.player != null && !hasScreenOpen(client)) {
                     client.setScreenAndShow(new PickBlockPriorityScreen(null));
                 }
             }
@@ -46,6 +46,19 @@ public final class PickBlockLockFabricClient implements ClientModInitializer {
                 ClientPlayNetworking.send(new PickBlockLockNetwork.PrioritySlotsPayload(slots));
             }
         } catch (IllegalStateException ignored) {
+        }
+    }
+
+    private static boolean hasScreenOpen(net.minecraft.client.Minecraft minecraft) {
+        try {
+            return net.minecraft.client.Minecraft.class.getField("screen").get(minecraft) != null;
+        } catch (ReflectiveOperationException ignored) {
+        }
+
+        try {
+            return minecraft.gui.getClass().getMethod("screen").invoke(minecraft.gui) != null;
+        } catch (ReflectiveOperationException ignored) {
+            return false;
         }
     }
 }
