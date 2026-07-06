@@ -1,0 +1,18 @@
+modLoader = "javafml"
+loaderVersion = "[2,)"
+issueTrackerURL = "https://github.com/CoolAid48/Pick-Block-Lock/issues"
+license = "MIT"
+
+[[mods]]
+modId = "pickblocklock"
+version = "${version}"
+displayName = "Pick Block Lock"
+authors = "CoolAid48"
+description = '''
+Assign hotbar slots for the pick block function to prioritize
+'''
+
+logoFile = "assets/pick-block-lock/icon.png"
+
+[[mixins]]
+config = "pickblocklock.mixins.json"
